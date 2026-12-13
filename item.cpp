@@ -1022,6 +1022,7 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance,
 			const int32_t lifeLeech = item ? item->getLifeLeech() : it.lifeLeech;
 			const int32_t manaLeech = item ? item->getManaLeech() : it.manaLeech;
 			const int32_t reflect = item ? item->getReflect() : it.reflect;
+		const int32_t fatalValue = item ? item->getFatalValue() : it.fatal;
 			const int32_t momentum = item ? item->getMomentum() : it.momentum;
 			const int32_t criticalDamage = item ? item->getCriticalDamage() : it.criticalDamage;
 			if (criticalHitChance) s << ", Crit Chance:" << std::showpos << criticalHitChance << '%' << std::noshowpos;
@@ -1031,6 +1032,7 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance,
 			if (lifeLeech) s << ", Life Leech:" << std::showpos << lifeLeech << '%' << std::noshowpos;
 			if (manaLeech) s << ", Mana Leech:" << std::showpos << manaLeech << '%' << std::noshowpos;
 			if (reflect) s << ", Reflect:" << std::showpos << reflect << '%' << std::noshowpos;
+			if (fatalValue) s << ", Fatal:" << std::showpos << fatalValue << '%' << std::noshowpos;
 			if (momentum) s << ", Momentum:" << std::showpos << momentum << '%' << std::noshowpos;
 			if (criticalDamage) s << ", Crit Damage:" << std::showpos << criticalDamage << '%' << std::noshowpos;
 
@@ -1079,6 +1081,7 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance,
 			const int32_t lifeLeech = item ? item->getLifeLeech() : it.lifeLeech;
 			const int32_t manaLeech = item ? item->getManaLeech() : it.manaLeech;
 			const int32_t reflect = item ? item->getReflect() : it.reflect;
+		const int32_t fatalValue = item ? item->getFatalValue() : it.fatal;
 			const int32_t momentum = item ? item->getMomentum() : it.momentum;
 			const int32_t criticalDamage = item ? item->getCriticalDamage() : it.criticalDamage;
 
@@ -1102,6 +1105,7 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance,
 			appendPercentAttribute("Life Leech", lifeLeech);
 			appendPercentAttribute("Mana Leech", manaLeech);
 			appendPercentAttribute("Reflect", reflect);
+	appendPercentAttribute("Fatal", fatalValue);
 			appendPercentAttribute("Momentum", momentum);
 			appendPercentAttribute("Crit Damage", criticalDamage);
 
@@ -1242,7 +1246,7 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance,
 		}
 	} else if (it.armor != 0 || (item && item->getArmor() != 0) || it.showAttributes ||
 		it.criticalHitChance != 0 || it.criticalDamage != 0 || it.dodgeChance != 0 || it.lifeAbsorb != 0 || it.manaAbsorb != 0 ||
-		it.lifeLeech != 0 || it.manaLeech != 0 || it.reflect != 0 || it.momentum != 0 ||
+		it.lifeLeech != 0 || it.manaLeech != 0 || it.reflect != 0 || it.fatal != 0 || it.momentum != 0 ||
 		(item && (item->getCriticalHitChance() != 0 || item->getDodgeChance() != 0 || item->getLifeAbsorb() != 0 ||
 			(item && (item->getCriticalHitChance() != 0 || item->getCriticalDamage() != 0 || item->getDodgeChance() != 0 || item->getLifeAbsorb() != 0 ||
 		bool begin = true;
@@ -1260,6 +1264,7 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance,
 		const int32_t lifeLeech = item ? item->getLifeLeech() : it.lifeLeech;
 		const int32_t manaLeech = item ? item->getManaLeech() : it.manaLeech;
 		const int32_t reflect = item ? item->getReflect() : it.reflect;
+		const int32_t fatalValue = item ? item->getFatalValue() : it.fatal;
 		const int32_t momentum = item ? item->getMomentum() : it.momentum;
 		const auto appendPercentAttribute = [&](const char* name, int32_t value) {
 			if (value == 0) return;
@@ -1273,6 +1278,7 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance,
 		appendPercentAttribute("Life Leech", lifeLeech);
 		appendPercentAttribute("Mana Leech", manaLeech);
 		appendPercentAttribute("Reflect", reflect);
+	appendPercentAttribute("Fatal", fatalValue);
 		appendPercentAttribute("Momentum", momentum);
 
 		if (it.abilities) {
