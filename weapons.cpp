@@ -391,7 +391,7 @@ void Weapon::internalUseWeapon(Player* player, Item* item, Creature* target, int
 		fatalDamage.secondary.type = COMBAT_NONE;
 		fatalDamage.secondary.value = 0;
 		g_game.combatChangeHealth(player, target, fatalDamage);
-		g_game.addMagicEffect(target->getPosition(), CONST_ME_MAGIC_RED);
+		g_game.addMagicEffect(target->getPosition(), static_cast<MagicEffectClasses>(41));
 		onUsedWeapon(player, item, target->getTile());
 		return;
 	}
