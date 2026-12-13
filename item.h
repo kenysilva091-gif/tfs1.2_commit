@@ -652,6 +652,9 @@ class Item : virtual public Thing
 			}
 			return items[id].reflect;
 		}
+		int32_t getFatalValue() const {
+			return items[id].fatal;
+		}
 		int32_t getMomentum() const {
 			if (hasAttribute(ITEM_ATTRIBUTE_MOMENTUM)) {
 				return getIntAttr(ITEM_ATTRIBUTE_MOMENTUM);
