@@ -380,6 +380,22 @@ bool Weapon::useFist(Player* player, Creature* target)
 
 void Weapon::internalUseWeapon(Player* player, Item* item, Creature* target, int32_t damageModifier) const
 {
+	// Fatal is an item-specific weapon attribute. It only rolls against monsters;
+	// it never aggregates values from the player's other equipment.
+	const int32_t fatalChance = std::max<int32_t>(0, std::min<int32_t>(100, item->getFatalValue()));
+	if (target->getMonster() && fatalChance > 0 && normal_random(1, 100) <= fatalChance) {
+		CombatDamage fatalDamage;
+		fatalDamage.origin = (item->getWeaponType() == WEAPON_AMMO || item->getWeaponType() == WEAPON_DISTANCE) ? ORIGIN_RANGED : ORIGIN_MELEE;
+		fatalDamage.primary.type = COMBAT_UNDEFINEDDAMAGE; // bypasses Mana Shield for a true instant kill
+		fatalDamage.primary.value = -target->getHealth();
+		fatalDamage.secondary.type = COMBAT_NONE;
+		fatalDamage.secondary.value = 0;
+		g_game.combatChangeHealth(player, target, fatalDamage);
+		g_game.addAnimatedText("FATAL!", target->getPosition(), TEXTCOLOR_RED);
+		onUsedWeapon(player, item, target->getTile());
+		return;
+	}
+
 	if (scripted) {
 		LuaVariant var;
 		var.type = VARIANT_NUMBER;
